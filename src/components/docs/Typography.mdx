@@ -1,0 +1,67 @@
+import { Meta, Typeset, Subheading } from '@storybook/blocks';
+
+<Meta title='Typography' />
+
+export const typography = {
+  type: {
+    primary: 'Montserrat',
+    secondary: 'Cormorant Garamond',
+  },
+  weight: {
+    regular: '400',
+    semibold: '600',
+    bold: '700',
+  },
+  size: {
+    h1: 32,
+    h2: 24,
+    h3: 20,
+    body: 16,
+    small: 14,
+  },
+};
+
+export const SampleText = `The quick brown fox jumped over the lazy dog.`;
+
+# Typography
+
+## Primary
+
+**Font:** Montserrat
+
+**Weights:** 400(regular), 600(semibold), 700(bold)
+
+<Typeset
+  fontSizes={[
+    Number(typography.size.h1),
+    Number(typography.size.h2),
+    Number(typography.size.h3),
+    Number(typography.size.body),
+    Number(typography.size.small),
+  ]}
+  fontWeight={typography.weight.regular}
+  sampleText={SampleText}
+  fontFamily={typography.type.primary}
+/>
+
+## Secondary
+
+**Font:** Cormorant Garamond
+
+**Weights:** 400(regular), 600(semibold), 700(bold)
+
+- Used for tarot card names, quotes, and special journal headings 
+- Adds a touch of elegance and timelessness to contrast with the modern Montserrat.
+
+<Typeset
+  fontSizes={[
+    Number(typography.size.h1),
+    Number(typography.size.h2),
+    Number(typography.size.h3),
+    Number(typography.size.body),
+    Number(typography.size.small),
+  ]}
+  fontWeight={typography.weight.regular}
+  sampleText={SampleText}
+  fontFamily={typography.type.secondary}
+/>

@@ -1,0 +1,121 @@
+/* 
+  Modern CSS Reset adapted for TarotLyfe
+  Based on common modern approaches but tailored for our design system
+*/
+
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin and padding */
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  text-rendering: optimizeSpeed;
+  line-height: $line-height-normal;
+  font-family: $font-family-primary;
+  font-size: $font-size-body;
+  color: $text-primary;
+  background-color: $background;
+}
+
+/* Make images easier to work with */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Remove underlines from links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Remove list styles */
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Remove all animations and transitions for people who prefer not to see them */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Set up smooth focus styles */
+:focus {
+  @include focus-outline;
+}
+
+/* Reset some button styles */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Prevent text selection on interactive elements */
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+  user-select: none;
+}
+
+/* Base form element styling */
+input,
+textarea,
+select {
+  padding: $spacing-sm $spacing-md;
+  border: $border-width-thin solid rgba($cosmic-black, 0.2);
+  border-radius: $border-radius-sm;
+  background-color: $surface;
+}
+
+/* Prevent iOS zoom on focus of input elements */
+@media screen and (max-width: $breakpoint-md) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}

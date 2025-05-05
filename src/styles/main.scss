@@ -1,0 +1,114 @@
+// Main SCSS file for TarotLyfe Design System
+@import 'remixicon/fonts/remixicon.css';
+
+// Import fonts first
+@import './fonts';
+
+// Import design tokens and mixins
+@import './variables';
+@import './mixins';
+
+// Import CSS variables (which converts SCSS to CSS custom properties)
+@import './css-variables';
+
+// Import reset after variables and mixins (since it uses them)
+@import './reset';
+
+// Global styles
+html {
+  font-size: 16px; // Base font size for rem calculations
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: $background;
+  color: $text-primary;
+  font-family: $font-family-primary;
+
+  // Support dark mode
+  @media (prefers-color-scheme: dark) {
+    // We'll expand these when implementing themes
+    background-color: $cosmic-black;
+    color: $moon-silver;
+  }
+}
+
+// Utility classes based on spacing system
+.mt-xs { margin-top: $spacing-xs; }
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+.mt-xl { margin-top: $spacing-xl; }
+
+.mb-xs { margin-bottom: $spacing-xs; }
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+.mb-xl { margin-bottom: $spacing-xl; }
+
+.my-xs { margin-top: $spacing-xs; margin-bottom: $spacing-xs; }
+.my-sm { margin-top: $spacing-sm; margin-bottom: $spacing-sm; }
+.my-md { margin-top: $spacing-md; margin-bottom: $spacing-md; }
+.my-lg { margin-top: $spacing-lg; margin-bottom: $spacing-lg; }
+.my-xl { margin-top: $spacing-xl; margin-bottom: $spacing-xl; }
+
+.p-xs { padding: $spacing-xs; }
+.p-sm { padding: $spacing-sm; }
+.p-md { padding: $spacing-md; }
+.p-lg { padding: $spacing-lg; }
+.p-xl { padding: $spacing-xl; }
+
+// Layout utilities
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  @include flex-center;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.flex-column {
+  @include flex-column;
+}
+
+// Typography utility classes
+.h1 {
+  @include heading-1;
+}
+
+.h2 {
+  @include heading-2;
+}
+
+.h3 {
+  @include heading-3;
+}
+
+.body {
+  @include body-text;
+}
+
+.small {
+  @include small-text;
+}
+
+.mystical {
+  @include mystical-text;
+}
+
+// Eventually will import component styles here
+// @import '../components/core/...';
+// @import '../components/tarot/...';
+// @import '../components/journal/...';

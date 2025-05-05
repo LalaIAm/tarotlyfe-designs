@@ -1,0 +1,98 @@
+// CSS Custom Properties (Variables) based on our SCSS tokens
+// This file converts SCSS variables to CSS custom properties for use in JS
+
+:root {
+  // Colors - Primary
+  --color-deep-indigo: #{$deep-indigo};
+  --color-mystic-purple: #{$mystic-purple};
+  --color-cosmic-black: #{$cosmic-black};
+  
+  // Colors - Secondary
+  --color-moon-silver: #{$moon-silver};
+  --color-celestial-blue: #{$celestial-blue};
+  --color-parchment: #{$parchment};
+  
+  // Colors - Accent
+  --color-growth-green: #{$growth-green};
+  --color-intuition-gold: #{$intuition-gold};
+  
+  // Semantic Colors
+  --color-primary: #{$primary};
+  --color-secondary: #{$secondary};
+  --color-background: #{$background};
+  --color-surface: #{$surface};
+  --color-text-primary: #{$text-primary};
+  --color-text-secondary: #{$text-secondary};
+  --color-accent: #{$accent};
+  
+  // Typography
+  --font-family-primary: #{$font-family-primary};
+  --font-family-secondary: #{$font-family-secondary};
+  
+  --font-size-h1: #{$font-size-h1};
+  --font-size-h2: #{$font-size-h2};
+  --font-size-h3: #{$font-size-h3};
+  --font-size-body: #{$font-size-body};
+  --font-size-small: #{$font-size-small};
+  
+  --font-weight-regular: #{$font-weight-regular};
+  --font-weight-medium: #{$font-weight-medium};
+  --font-weight-semibold: #{$font-weight-semibold};
+  --font-weight-bold: #{$font-weight-bold};
+  
+  --line-height-tight: #{$line-height-tight};
+  --line-height-normal: #{$line-height-normal};
+  --line-height-loose: #{$line-height-loose};
+  
+  // Spacing
+  --spacing-unit: #{$spacing-unit};
+  --spacing-xs: #{$spacing-xs};
+  --spacing-sm: #{$spacing-sm};
+  --spacing-md: #{$spacing-md};
+  --spacing-lg: #{$spacing-lg};
+  --spacing-xl: #{$spacing-xl};
+  --spacing-xxl: #{$spacing-xxl};
+  
+  // Borders & Radii
+  --border-radius-sm: #{$border-radius-sm};
+  --border-radius-md: #{$border-radius-md};
+  --border-radius-lg: #{$border-radius-lg};
+  
+  --border-width-thin: #{$border-width-thin};
+  --border-width-normal: #{$border-width-normal};
+  --border-width-thick: #{$border-width-thick};
+  
+  // Animation Timing
+  --transition-quick: #{$transition-quick};
+  --transition-normal: #{$transition-normal};
+  --transition-slow: #{$transition-slow};
+}
+
+// Dark mode variables
+@media (prefers-color-scheme: dark) {
+  :root {
+    // In dark mode, we'll invert some of our color assignments
+    --color-background: #{$cosmic-black};
+    --color-surface: #{lighten($cosmic-black, 5%)};
+    --color-text-primary: #{$moon-silver};
+    --color-text-secondary: #{rgba($moon-silver, 0.7)};
+    
+    // Other colors might need slight adjustments for dark mode
+    // We can expand this as we implement the theme further
+  }
+}
+
+// Theme class-based overrides (for manual theme switching)
+.theme-light {
+  --color-background: #{$moon-silver};
+  --color-surface: white;
+  --color-text-primary: #{$cosmic-black};
+  --color-text-secondary: #{rgba($cosmic-black, 0.7)};
+}
+
+.theme-dark {
+  --color-background: #{$cosmic-black};
+  --color-surface: #{lighten($cosmic-black, 5%)};
+  --color-text-primary: #{$moon-silver};
+  --color-text-secondary: #{rgba($moon-silver, 0.7)};
+}
